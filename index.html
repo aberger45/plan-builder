@@ -331,13 +331,12 @@ var DOCS = [
   ["09","Staff Bonus Tracker","Run the tiered staff bonus system.","09_Staff_Bonus_Tracker.pdf"],
   ["10","Staff Training Slides","Walk your team through the method in one meeting. Editable PowerPoint.","10_Staff_Training_Slides.pptx"]
 ];
-var DOCS_FOLDER = "https://drive.google.com/drive/folders/1a-E-rTH6_5kOdUPqwDpG3rSMP_jrjMAR?usp=sharing";
 function renderTemplates(){
   tabs.hidden = !state.setup;
   if(state.setup){ tabs.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.v==="templates"); }); }
   var html = '<h1 style="margin-bottom:4px;">Your templates</h1>'
-    +'<p class="muted" style="margin-bottom:14px;font-size:14px;">All 10 live in one folder. Open it, tap any document to view it, and use the download arrow to save it. Start with the Start Here Roadmap.</p>'
-    +'<div style="text-align:center;margin:0 0 16px;"><a class="btn" style="text-decoration:none;display:inline-block;" href="'+DOCS_FOLDER+'" target="_blank" rel="noopener">Open my 10 templates →</a></div>'
+    +'<p class="muted" style="margin-bottom:14px;font-size:14px;">All 10 live in one private folder. The link is in your welcome email (subject: “You’re in! Your Medspa Success Stack is ready”). Start with the Start Here Roadmap.</p>'
+    +'<div class="card" style="text-align:center;margin:0 0 16px;"><p style="margin:0;font-size:14px;">Can’t find the email? Write to <a href="mailto:support@getskinreps.com">support@getskinreps.com</a> from the address you bought with and we’ll resend it.</p></div>'
     +'<div class="card"><p class="lbl" style="margin-bottom:6px;">WHAT’S INSIDE</p>' + DOCS.map(function(d){
       return '<div class="dl"><div class="num">'+d[0]+'</div><div class="txt"><b>'+esc(d[1])+'</b><span>'+esc(d[2])+'</span></div></div>';
     }).join('') + '</div>';
